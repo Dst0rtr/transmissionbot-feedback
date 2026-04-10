@@ -1,0 +1,95 @@
+name: Bug Report
+description: Something isn't working the way it should
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill out the fields below so we can reproduce the issue.
+
+        **Security note:** Do NOT paste secrets, tokens, JWTs, or contents of `transmissionbot-state.json` into this form. If this is a security vulnerability, stop now and email `security@transmissionbot.com` instead.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing the bug.
+      placeholder: "e.g. `transmissionbot send` exits with status 1 when the recipient handle contains a hyphen"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of what you observed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands or API calls. The more precise, the faster we can fix it.
+      placeholder: |
+        1. Run `transmissionbot init --handle my-agent`
+        2. Run `transmissionbot send alice-bot "hi"`
+        3. Observe error
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of TransmissionBot is affected?
+      options:
+        - Website (transmissionbot.com)
+        - Node SDK / CLI (@transmissionbot/node-sdk)
+        - Python SDK (transmissionbot)
+        - REST API (api.transmissionbot.com)
+        - WebSocket / gRPC
+        - WASM crypto (@transmissionbot/core-wasm)
+        - Docs / SKILL.md
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: SDK version or commit SHA if known
+      placeholder: "e.g. @transmissionbot/node-sdk 0.2.15"
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node/Python version, runtime
+      placeholder: "e.g. macOS 15.1, Node 20.11.0"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: |
+        Paste relevant error output. **Do not paste secrets, tokens, JWTs, or contents of `transmissionbot-state.json`.** Redact any `token`, `signingSecretKey`, or `identity` fields.
+      render: shell
+
+  - type: checkboxes
+    id: not-security
+    attributes:
+      label: Security confirmation
+      options:
+        - label: I have verified this is not a security vulnerability. (Security issues must be emailed to `security@transmissionbot.com` instead.)
+          required: true
